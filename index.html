@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>世界の向こう側</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="title-screen" class="screen">
+    <div class="title-frame">
+      <div class="ornament">✦ ───── ✦ ───── ✦</div>
+      <h1>世界の向こう側</h1>
+      <p class="subtitle">見えているものが、真実とは限らない。</p>
+      <div class="ornament">✦ ───── ✦ ───── ✦</div>
+      <div class="title-menu">
+        <input id="player-name" type="text" placeholder="主人公の名前" maxlength="12">
+        <button id="new-game">NEW GAME</button>
+        <button id="continue-game">CONTINUE</button>
+        <button id="title-save-button">LOAD DATA</button>
+         <button id="stage-select-button">STAGE SELECT</button>
+        <button id="options-button">OPTIONS</button>
+      </div>
+      <p class="title-footer">A WORLD BEYOND</p>
+    </div>
+  </div>
+
+  <div id="stage-select-screen" class="overlay hidden stage-select-overlay">
+    <div class="menu-frame stage-select-frame">
+      <h2>STAGE SELECT</h2>
+      <p class="stage-select-description">クリア済みの章を選択できます。</p>
+      <div id="stage-select-list" class="stage-select-list"></div>
+      <button id="stage-select-close">戻る</button>
+    </div>
+  </div>
+
+  <div id="save-screen" class="overlay hidden save-overlay">
+    <div class="menu-frame save-frame">
+      <h2 id="save-screen-title">SAVE DATA</h2>
+      <p class="save-description">保存するスロット、または読み込むデータを選んでください。</p>
+      <div id="save-slot-list" class="save-slot-list"></div>
+      <button id="save-screen-close">戻る</button>
+    </div>
+  </div>
+
+  <div id="game-screen" class="screen hidden">
+    <header id="game-header">
+      <div class="hud-box"><span id="chapter-label">第1章</span><span id="stage-name">目覚め</span></div>
+      <div class="hud-box hp-box"><span>HP</span><div class="hp-container"><div id="hp-bar"></div></div><span id="hp-text">100 / 100</span></div>
+      <div class="hud-box"><span id="player-display-name">主人公</span></div>
+    </header>
+    <main id="game-container">
+      <canvas id="game-canvas" width="960" height="540"></canvas>
+      <div id="message-box" class="message-box hidden"><p id="message-text"></p><button id="message-next">次へ</button></div>
+      <div id="item-panel" class="item-panel"><span id="potion-count">回復薬：0</span><span id="key-count">鍵：0</span></div>
+      <div id="pause-screen" class="overlay hidden"><div class="menu-frame"><h2>PAUSE</h2><button id="resume-button">ゲームに戻る</button><button id="save-button">セーブ画面</button><button id="title-button">タイトルへ戻る</button></div></div>
+      <div id="gameover-screen" class="overlay hidden"><div class="menu-frame"><h2>GAME OVER</h2><button id="retry-button">再挑戦</button><button id="gameover-title-button">タイトルへ戻る</button></div></div>
+      <div id="ending-screen" class="overlay hidden"><div class="menu-frame"><h2>END</h2><p id="ending-text"></p><button id="ending-title-button">タイトルへ戻る</button></div></div>
+      <div id="ending-choice-screen" class="overlay hidden"><div class="menu-frame ending-choice-frame"><h2>どの未来を選ぶ？</h2><p>ここから先は、あなたが決める。</p><button id="ending-a-button">A：新しい日々</button><button id="ending-b-button">B：終わらない戦い</button><button id="ending-c-button">C：まだ見ぬ答え</button></div></div>
+      <div id="options-screen" class="overlay hidden"><div class="menu-frame"><h2>OPTIONS</h2><label>BGM音量<input type="range" id="bgm-volume" min="0" max="100" value="30"></label><label>効果音音量<input type="range" id="se-volume" min="0" max="100" value="50"></label><button id="options-close">戻る</button></div></div>
+      <div id="interact-hint" class="interact-hint hidden">E：調べる</div>
+    </main>
+    <footer id="game-footer"><span>A / D：移動</span><span>SPACE：ジャンプ</span><span>J：攻撃</span><span>SHIFT：回避</span><span>E：調べる</span><span>ESC：メニュー</span></footer>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
